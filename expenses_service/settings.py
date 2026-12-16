@@ -145,8 +145,8 @@ REST_FRAMEWORK = { #Add this section to configure the Django REST FRAMWORK SETIN
 
 from datetime import timedelta #kalei klasi timedelta gi ana orisw akribws tin wra pou tha einai to JWT TOKEN VALIDITY
 SIMPLE_JWT = {
-          'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60), # the token will be valid for 60 minutes
-            'REFRESH_TOKEN_LIFETIME': timedelta(days=1), # the refresh token will be valid for 1 day
+          'ACCESS_TOKEN_LIFETIME': timedelta(days=1), # the token will be valid for 60 minutes
+            'REFRESH_TOKEN_LIFETIME': timedelta(days=3), # the refresh token will be valid for 1 day
      }
 
 SPECTACULAR_SETTINGS = { #add this section to configure the drf_spectacular setting for swagger documentation

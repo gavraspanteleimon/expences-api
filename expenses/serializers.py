@@ -11,7 +11,7 @@ class ExpensesSerializer(serializers.ModelSerializer):
     user_username = serializers.CharField(source='user.username', read_only=True) 
     # gia na diabazei to username tou xristi pou exei dimiourgisei tin katigoria
 
-    category_name = serializers.CharField(source='category.name', read_only=True)
+    category_name = serializers.SlugRelatedField(source='category', slug_field='name', queryset=Category.objects.all())
     # gia na diabazei to name tou category pou exei dimiourgisei o xristis
 
     expense_id = serializers.IntegerField(source='id', read_only=True) 
@@ -26,3 +26,4 @@ class ExpensesSerializer(serializers.ModelSerializer):
           'user', 'user_username',          # χρήστης: id + όνομα
           'category_id', 'category_name',      # κατηγορία: id + όνομα
           'title', 'amount', 'date', 'notes', 'created_at']
+        read_only_fields = ['user']  # Ο χρήστης και η ημερομηνία δημιουργίας είναι μόνο για ανάγνωση
